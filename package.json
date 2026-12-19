@@ -1,0 +1,71 @@
+{
+  "name": "jiangbot-datahub",
+  "version": "0.3.1",
+  "type": "module",
+  "private": true,
+  "description": "匠宝数据服务 · SQL Server",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "README.ELI5.md",
+    "config.example.json",
+    "cordis.patch.yml"
+  ],
+  "bundleDependencies": [
+    "mssql",
+    "reflect-metadata",
+    "typeorm"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/dev.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "test:example": "npm run build && node --test test/example.test.mjs",
+    "test:credential": "npm run build && node --test test/credential.windows.mjs",
+    "pack": "npm test && node scripts/company.mjs",
+    "pack:prod": "npm run build && npm pack --silent && node scripts/verify-pack.mjs",
+    "pack:verify": "npm run build && node scripts/verify-pack.mjs",
+    "db:check": "npm run build && node tools/cli.mjs check company.local.json",
+    "db:password": "powershell.exe -NoProfile -File tools/Save-Credential.ps1 -Id main-app",
+    "db:ping": "npm run build && node scripts/ping.mjs",
+    "test:company": "npm run build && node --test test/company.test.mjs",
+    "tools": "node tools/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mssql": "^12.0.0",
+    "reflect-metadata": "^0.2.2",
+    "typeorm": "^0.3.28"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@types/mssql": "^9",
+    "@types/node": "^22",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3"
+  }
+}

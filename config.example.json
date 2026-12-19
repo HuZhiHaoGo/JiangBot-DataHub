@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "main": {
+      "server": "sql.example.internal",
+      "database": "Example",
+      "port": 1433,
+      "auth": "sql",
+      "user": "datahub_reader",
+      "credential": "main-app",
+      "schema": "dbo",
+      "schemas": ["dbo"],
+      "exclude": [["dbo", "Private"]],
+      "poolMax": 3,
+      "connectMs": 10000,
+      "timeoutMs": 30000,
+      "refreshMs": 300000,
+      "maxPending": 30,
+      "writable": false,
+      "raw": false,
+      "routines": false
+    },
+    "logging": {
+      "server": "sql.example.internal",
+      "database": "ExampleLog",
+      "auth": "sql",
+      "user": "datahub_log",
+      "credential": "logging",
+      "writable": true,
+      "include": [["dbo", "事件记录"]]
+    }
+  }
+}

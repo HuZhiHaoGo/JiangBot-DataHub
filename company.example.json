@@ -1,0 +1,17 @@
+{
+  "sources": {
+    "main": {
+      "server": "sql.company.example",
+      "port": 1433,
+      "database": "Business",
+      "auth": "sql",
+      "user": "datahub_app",
+      "credential": "main-app",
+      "schemas": ["dbo"],
+      "poolMax": 3,
+      "writable": false,
+      "raw": false,
+      "routines": false
+    }
+  }
+}

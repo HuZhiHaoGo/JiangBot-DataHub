@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dev-package/
+*.tgz
+*.local.json
+*.secret
+generated/
+*.log
+.env
+releases/
+*.zip
