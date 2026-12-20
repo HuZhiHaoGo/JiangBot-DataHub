@@ -1,0 +1,13 @@
+# 文本文件默认使用 LF，避免不同电脑上的 Git 配置造成换行差异。
+* text=auto eol=lf
+
+# Windows 批处理脚本检出时使用 CRLF。
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# 图片和压缩包按二进制文件处理，不转换换行符。
+*.png binary
+*.jpg binary
+*.ico binary
+*.zip binary
+*.tgz binary
